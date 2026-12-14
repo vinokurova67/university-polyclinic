@@ -128,9 +128,9 @@ university-polyclinic/
 
 | Участник | Выполненная часть работы | Размещённые файлы |
 |---|---|---|
-| Винокурова Анастасия (@vinokurova67) | ПЗ 1: требования. ПЗ 2: UC-01, UC-02. ПЗ 3: диаграмма последовательности UC-02. ПЗ 4: структура репозитория, `.gitignore`, `CONTRIBUTING.md`, общий отчёт, README разделов | [md/vinokurova-reports/](md/vinokurova-reports/report-pz4-vin.md), [doc/vinokurova-reports/](doc/vinokurova-reports/ПИ%20ПЗ4%20отчет%20вин.docx), [tech-stack.md](tech-stack.md) |
-| Белоглазов Влад (@ВАШ_ЛОГИН) | ПЗ 2: UC-03, UC-04. ПЗ 3: диаграммы последовательности UC-03, UC-04 | [md/beloglazov-reports/](md/beloglazov-reports/README.md), [doc/beloglazov-reports/](doc/beloglazov-reports/README.md) |
-| Веретенникова Елизавета (@ВАШ_ЛОГИН) | ПЗ 2: UC-05, UC-06. ПЗ 3: диаграммы последовательности UC-05, UC-06 | [md/veretennikova-reports/](md/veretennikova-reports/README.md), [doc/veretennikova-reports/](doc/veretennikova-reports/README.md) |
+| Винокурова Анастасия ([@vinokurova67](https://github.com/vinokurova67)) | ПЗ 1: требования. ПЗ 2: UC-01, UC-02. ПЗ 3: диаграмма последовательности UC-02. ПЗ 4: структура репозитория, `.gitignore`, `CONTRIBUTING.md`, общий отчёт, README разделов | [md/vinokurova-reports/](md/vinokurova-reports/report-pz4-vin.md), [doc/vinokurova-reports/](doc/vinokurova-reports/ПИ%20ПЗ4%20отчет%20вин.docx), [tech-stack.md](tech-stack.md) |
+| Белоглазов Влад ([@haatsveen](https://github.com/haatsveen)) | ПЗ 2: UC-03, UC-04. ПЗ 3: диаграммы последовательности UC-03, UC-04 | [md/beloglazov-reports/](md/beloglazov-reports/README.md), [doc/beloglazov-reports/](doc/beloglazov-reports/README.md) |
+| Веретенникова Елизавета ([@LBAAAAAA](https://github.com/LBAAAAAA)) | ПЗ 2: UC-05, UC-06. ПЗ 3: диаграммы последовательности UC-05, UC-06 | [md/veretennikova-reports/](md/veretennikova-reports/README.md), [doc/veretennikova-reports/](doc/veretennikova-reports/README.md) |
 
 ## 7. Результаты проверок
 
