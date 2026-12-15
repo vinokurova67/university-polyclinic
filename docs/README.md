@@ -21,7 +21,7 @@
 |---|---|---|---|---|
 | Винокурова Анастасия | Требования (ПЗ 1), UC-01 «Регистрация пользователя», UC-02 «Запись на приём к врачу» (ПЗ 2), диаграмма последовательности для UC-02 (ПЗ 3), репозиторий (ПЗ 4) | [ПЗ 1](md/vinokurova-reports/report-pz1-vin.md), [ПЗ 2](md/vinokurova-reports/report-pz2-vin.md), [ПЗ 3](md/vinokurova-reports/report-pz3-vin.md), [ПЗ 4](md/vinokurova-reports/report-pz4-vin.md) | [ПЗ 1](doc/vinokurova-reports/ПИ%20ПЗ1%20отчёт.docx), [ПЗ 2](doc/vinokurova-reports/ПИ%20ПЗ2%20отчет%20вин.docx), [ПЗ 3](doc/vinokurova-reports/ПИ%20ПЗ3%20отчет%20вин.docx), [ПЗ 4](doc/vinokurova-reports/ПИ%20ПЗ4%20отчет%20вин.docx) | требует сверки |
 | Белоглазов Влад | UC-03 «Просмотр истории обращений», UC-04 «Работа со справками», диаграммы последовательности | [папка отчётов](md/beloglazov-reports/README.md) | [папка отчётов](doc/beloglazov-reports/README.md) | отчёты ещё не добавлены |
-| Веретенникова Елизавета | UC-05 «Работа врача с расписанием», UC-06 «Контроль записей администратором», диаграммы последовательности | [папка отчётов](md/veretennikova-reports/README.md) | [папка отчётов](doc/veretennikova-reports/README.md) | отчёты ещё не добавлены |
+| Веретенникова Елизавета | ПЗ1–ПЗ5 и индивидуальный вклад в ПЗ6: UC-05 «Работа врача с расписанием и пациентами», UC-06 «Контроль записей администратором», диаграммы SD-05 и SD-06 | [ПЗ1](md/veretennikova-reports/ПЗ1.md), [ПЗ2](md/veretennikova-reports/ПЗ2.md), [ПЗ3](md/veretennikova-reports/ПЗ3.md), [ПЗ4](md/veretennikova-reports/ПЗ4.md), [ПЗ5](md/veretennikova-reports/ПЗ5.md), [ПЗ6](md/veretennikova-reports/ПЗ6.md) | [ПЗ1](doc/veretennikova-reports/ПЗ1.docx), [ПЗ2](doc/veretennikova-reports/ПЗ2.docx), [ПЗ3](doc/veretennikova-reports/ПЗ3.docx), [ПЗ4](doc/veretennikova-reports/ПЗ4.docx), [ПЗ5](doc/veretennikova-reports/ПЗ5.docx), [ПЗ6](doc/veretennikova-reports/ПЗ6.docx) | Markdown и Word сверены |
 
 Согласованная Word-версия общего отчёта: [report.docx](report.docx).
 
@@ -95,10 +95,10 @@ university-polyclinic/
 | UC-02 | Запись на приём к врачу | Винокурова | ФТ 5.2.1, ФТ 5.5 |
 | UC-03 | Просмотр истории обращений | Белоглазов | ФТ 5.2.2 |
 | UC-04 | Работа со справками | Белоглазов | ФТ 5.2.3 |
-| UC-05 | Работа врача с расписанием | Веретенникова | ФТ 5.3.1–5.3.3 |
-| UC-06 | Контроль записей администратором | Веретенникова | ФТ 5.4.1 |
+| UC-05 | Работа врача с расписанием и пациентами | Веретенникова | ФТ 5.3.1–5.3.3 |
+| UC-06 | Контроль записей администратором | Веретенникова | ФТ 5.4.1, ФТ 5.4.2 |
 
-Полные описания UC-01 и UC-02 — в [report-pz2-vin.md](md/vinokurova-reports/report-pz2-vin.md). Описания UC-03–UC-06 будут добавлены после размещения отчётов соответствующих участников.
+Полные описания UC-01 и UC-02: [отчёт Винокуровой](md/vinokurova-reports/report-pz2-vin.md), UC-03 и UC-04: [отчёт Белоглазова](md/beloglazov-reports/report-pz2-bel.md), UC-05 и UC-06: [отчёт Веретенниковой](md/veretennikova-reports/ПЗ2.md)
 
 ### UC-01. Регистрация пользователя
 
@@ -122,6 +122,10 @@ university-polyclinic/
 
 Редактируемый исходник и изображение диаграммы размещаются в `docs/draw/` и `docs/img/` и обновляются одновременно.
 
+Индивидуальные диаграммы Веретенниковой для UC-05 и UC-06: [описание и проверка](md/veretennikova-reports/ПЗ3.md), [SD-05](img/veretennikova/SD-05.png), [SD-06](img/veretennikova/SD-06.png)
+
+Редактируемые исходники: [SD-05.drawio](draw/veretennikova/SD-05.drawio), [SD-06.drawio](draw/veretennikova/SD-06.drawio)
+
 ## 6. Индивидуальный вклад участников (таблица 3)
 
 Таблица 3 – Индивидуальный вклад участников
@@ -130,7 +134,7 @@ university-polyclinic/
 |---|---|---|
 | Винокурова Анастасия ([@vinokurova67](https://github.com/vinokurova67)) | ПЗ 1: требования. ПЗ 2: UC-01, UC-02. ПЗ 3: диаграмма последовательности UC-02. ПЗ 4: структура репозитория, `.gitignore`, `CONTRIBUTING.md`, общий отчёт, README разделов | [md/vinokurova-reports/](md/vinokurova-reports/report-pz4-vin.md), [doc/vinokurova-reports/](doc/vinokurova-reports/ПИ%20ПЗ4%20отчет%20вин.docx), [tech-stack.md](tech-stack.md) |
 | Белоглазов Влад ([@haatsveen](https://github.com/haatsveen)) | ПЗ 2: UC-03, UC-04. ПЗ 3: диаграммы последовательности UC-03, UC-04 | [md/beloglazov-reports/](md/beloglazov-reports/README.md), [doc/beloglazov-reports/](doc/beloglazov-reports/README.md) |
-| Веретенникова Елизавета ([@LBAAAAAA](https://github.com/LBAAAAAA)) | ПЗ 2: UC-05, UC-06. ПЗ 3: диаграммы последовательности UC-05, UC-06 | [md/veretennikova-reports/](md/veretennikova-reports/README.md), [doc/veretennikova-reports/](doc/veretennikova-reports/README.md) |
+| Веретенникова Елизавета ([@LBAAAAAA](https://github.com/LBAAAAAA)) | ПЗ1: требования врача и администратора, ПЗ2: UC-05 и UC-06, ПЗ3: SD-05 и SD-06, ПЗ4: индивидуальные отчёты и исходники, ПЗ5: модуль doctor-schedule в отдельной ветке, ПЗ6: личная правка меню и локальная проверка взаимодействия | [Markdown](md/veretennikova-reports/README.md), [Word](doc/veretennikova-reports/README.md), [модуль ПЗ5](https://github.com/vinokurova67/university-polyclinic/tree/feature/doctor-schedule/modules/doctor-schedule), [личная правка ПЗ6](md/veretennikova-reports/ПЗ6.patch) |
 
 ## 7. Результаты проверок
 
