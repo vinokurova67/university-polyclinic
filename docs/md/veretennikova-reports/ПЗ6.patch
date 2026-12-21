@@ -1,0 +1,27 @@
+diff --git "a/projects/src/\320\237\320\2276.py" "b/projects/src/\320\237\320\2276.py"
+index 2dbf7c1..0ac03aa 100644
+--- "a/projects/src/\320\237\320\2276.py"
++++ "b/projects/src/\320\237\320\2276.py"
+@@ -37,6 +37,7 @@ def main():
+         print(TITLE)
+         print("1 - Записать пациента на приём")
+         print("2 - Посмотреть расписание врача")
++        print("3 - Открыть карточку пациента своего приёма")
+         print("0 - Выход")
+         choice = input("Выберите действие: ").strip()
+         if choice == "0":
+@@ -54,6 +55,14 @@ def main():
+                 doctor_id = read_id("Учебный сеанс врача, идентификатор: ")
+                 date = input("Дата ГГГГ-ММ-ДД: ").strip()
+                 show_schedule(storage, doctor_id, date)
++            elif choice == "3":
++                doctor_id = read_id("Учебный сеанс врача, идентификатор: ")
++                date = input("Дата ГГГГ-ММ-ДД: ").strip()
++                patient_id = read_id("Идентификатор пациента: ")
++                actor = {"role": "doctor", "doctor_id": doctor_id}
++                card = get_patient_card(doctor_id, patient_id, date, storage.all(), PATIENTS, actor)
++                for field, value in card.items():
++                    print(f"{field}: {value}")
+             else:
+                 print("Выберите существующий пункт меню")
+         except (AppointmentError, ScheduleError, ValueError) as error:
