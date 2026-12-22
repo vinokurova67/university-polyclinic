@@ -56,7 +56,27 @@ def read_id(prompt):
 
 def handle_appointment():
     """Запись на приём к врачу (модуль appointment-creation, UC-02)."""
-    print("Модуль записи на приём не подключён.")
+    service = load_module("appointment-creation", "appointment_service.py")
+    storage = get_storage()
+    print("Врачи:")
+    for doctor in service.get_doctors():
+        print(f"  {doctor['doctor_id']}. {doctor['name']} — {doctor['speciality']}")
+    patient_id = read_id("patient_id: ")
+    doctor_id = read_id("doctor_id: ")
+    date = input("Дата (ГГГГ-ММ-ДД): ").strip()
+    try:
+        free = service.get_free_slots(doctor_id, date, storage)
+        print("Свободное время:", ", ".join(free) or "нет")
+    except service.AppointmentError:
+        pass  # ошибки данных будут показаны при создании записи
+    time = input("Время (ЧЧ:ММ): ").strip()
+    try:
+        result = service.create_appointment(patient_id, doctor_id, date, time, storage)
+    except service.AppointmentError as error:
+        print(f"Запись не создана [{error.code}]: {error.message}")
+        return
+    print("Запись создана:", result["appointment"])
+    print("Уведомление:", result["notification"]["message"])
 
 
 def handle_history():
