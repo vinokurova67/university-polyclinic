@@ -1,0 +1,98 @@
+"""Единая точка входа информационной системы университетской поликлиники.
+
+Запуск из корня репозитория:
+    python projects/src/app.py
+
+Файл только связывает модули: каждый пункт меню вызывает функции своего модуля
+из modules/<имя-модуля>/. Логика модулей здесь не дублируется.
+
+Общее хранилище записей на приём — STORAGE (создаётся при первом обращении).
+Формат записи (dict): appointment_id, patient_id, doctor_id (int), date "ГГГГ-ММ-ДД",
+time "ЧЧ:ММ", status "created". Модули истории и расписания читают STORAGE.all().
+"""
+
+import importlib.util
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+_loaded = {}
+
+
+def load_module(folder, filename):
+    """Подключить файл модуля из modules/<folder>/ (имена папок содержат дефис)."""
+    key = (folder, filename)
+    if key not in _loaded:
+        path = ROOT / "modules" / folder / filename
+        if str(path.parent) not in sys.path:
+            sys.path.insert(0, str(path.parent))
+        name = (folder + "_" + path.stem).replace("-", "_")
+        spec = importlib.util.spec_from_file_location(name, path)
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[name] = module  # нужно для dataclass и повторных импортов
+        spec.loader.exec_module(module)
+        _loaded[key] = module
+    return _loaded[key]
+
+
+_storage = None
+
+
+def get_storage():
+    """Общее хранилище записей, создаётся один раз."""
+    global _storage
+    if _storage is None:
+        _storage = load_module("appointment-creation", "appointment_service.py").AppointmentStorage()
+    return _storage
+
+
+def read_id(prompt):
+    """Целое вводится как текст; нечисловой ввод передаётся как есть и отклоняется модулем."""
+    raw = input(prompt).strip()
+    return int(raw) if raw.lstrip("-").isdigit() else raw
+
+
+# ---------- обработчики пунктов меню ----------
+
+def handle_appointment():
+    """Запись на приём к врачу (модуль appointment-creation, UC-02)."""
+    print("Модуль записи на приём не подключён.")
+
+
+def handle_history():
+    """Просмотр истории обращений (модуль history-view, UC-03)."""
+    print("Модуль истории обращений не подключён.")
+
+
+def handle_schedule():
+    """Расписание врача (модуль doctor-schedule, UC-05)."""
+    print("Модуль расписания врача не подключён.")
+
+
+ACTIONS = {
+    "1": ("Запись на приём к врачу", handle_appointment),
+    "2": ("История обращений", handle_history),
+    "3": ("Расписание врача", handle_schedule),
+}
+
+
+def main():
+    while True:
+        print("\nГлавное меню")
+        for key, (title, _) in ACTIONS.items():
+            print(f"{key}. {title}")
+        print("0. Выход")
+        choice = input("Выберите пункт: ").strip()
+        if choice == "0":
+            break
+        if choice not in ACTIONS:
+            print("Нет такого пункта меню.")
+            continue
+        try:
+            ACTIONS[choice][1]()
+        except Exception as error:  # ошибка одного модуля не завершает приложение
+            print(f"Ошибка модуля: {error}")
+
+
+if __name__ == "__main__":
+    main()
