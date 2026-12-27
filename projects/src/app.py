@@ -81,7 +81,47 @@ def handle_appointment():
 
 def handle_history():
     """Просмотр истории обращений (модуль history-view, UC-03)."""
-    print("Модуль истории обращений не подключён.")
+    module = load_module("history-view", "history_service.py")
+    service = module.HistoryService(module.InMemoryHistoryRepository())
+    try:
+        patient_id, visits = service.get_history(input("ID пациента: "))
+    except (module.HistoryInputError, module.HistoryRetrievalError) as error:
+        print(f"Ошибка: {error}")
+        return
+
+    if visits:
+        print("История обращений:")
+        for visit in visits:
+            print(f"  {visit.visit_id}. {visit.date} — {visit.title}")
+    else:
+        print("История обращений отсутствует.")
+
+    # Новые записи берутся из того же хранилища, что и пункт 1.
+    # Запланированный приём не считается состоявшимся обращением.
+    appointments = [
+        appointment for appointment in get_storage().all()
+        if appointment["patient_id"] == patient_id
+    ]
+    if appointments:
+        print("Записи на приём:")
+        for appointment in appointments:
+            print(
+                f"  №{appointment['appointment_id']}: "
+                f"{appointment['date']} {appointment['time']} — "
+                f"врач ID {appointment['doctor_id']}, "
+                f"статус: {appointment['status']}"
+            )
+    else:
+        print("Записи на приём отсутствуют.")
+
+    if visits:
+        choice = input("Номер обращения для подробностей (Enter — назад): ").strip()
+        if choice:
+            try:
+                _, visit = service.get_visit(patient_id, choice)
+                print(f"{visit.date} — {visit.title}: {visit.details}")
+            except module.HistoryInputError as error:
+                print(f"Ошибка: {error}")
 
 
 def handle_schedule():
@@ -98,7 +138,7 @@ ACTIONS = {
 
 def main():
     while True:
-        print("\nГлавное меню")
+        print("\nГлавное меню поликлиники — история обращений")
         for key, (title, _) in ACTIONS.items():
             print(f"{key}. {title}")
         print("0. Выход")
