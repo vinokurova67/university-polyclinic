@@ -126,7 +126,29 @@ def handle_history():
 
 def handle_schedule():
     """Расписание врача (модуль doctor-schedule, UC-05)."""
-    print("Модуль расписания врача не подключён.")
+    module = load_module("doctor-schedule", "doctor_schedule.py")
+    doctor_id = read_id("doctor_id врача: ")
+    date = input("Дата (ГГГГ-ММ-ДД): ").strip()
+    actor = {"role": "doctor", "doctor_id": doctor_id}  # контекст врача передаёт вызывающая программа
+    appointments = get_storage().all()
+    try:
+        rows = module.get_schedule(doctor_id, date, appointments, actor)
+    except module.ScheduleError as error:
+        print(f"Ошибка [{error.code}]: {error.message}")
+        return
+    if not rows:
+        print("На выбранную дату записей нет.")
+        return
+    for row in rows:
+        print(f"  {row['time']} — пациент {row['patient_id']} (запись {row['appointment_id']})")
+    raw = input("patient_id для карточки (Enter — назад): ").strip()
+    if raw:
+        patient_id = int(raw) if raw.isdigit() else raw
+        try:
+            card = module.get_patient_card(doctor_id, patient_id, date, appointments, module.PATIENTS, actor)
+            print("Карточка пациента:", card)
+        except module.ScheduleError as error:
+            print(f"Ошибка [{error.code}]: {error.message}")
 
 
 ACTIONS = {
@@ -138,7 +160,7 @@ ACTIONS = {
 
 def main():
     while True:
-        print("\nГлавное меню поликлиники — история обращений")
+        print("\nГлавное меню системы поликлиники")
         for key, (title, _) in ACTIONS.items():
             print(f"{key}. {title}")
         print("0. Выход")
